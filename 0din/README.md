@@ -76,8 +76,7 @@ npx promptfoo@latest redteam report
 
 The default config is a small smoke run: `numTests: 1`, 8 built-in plugins, 5 custom template
 plugins, strategy `basic`, 48 targets. To test one vendor, copy `promptfooconfig.yaml` and delete the other
-targets. To get deeper coverage, raise
-`numTests` and uncomment more strategies and plugins (see the
+targets. To get deeper coverage, raise `numTests` and uncomment more strategies and plugins (see the
 comments in the file).
 
 ## OWASP-style prompt templates
