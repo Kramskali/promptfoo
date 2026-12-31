@@ -4,6 +4,7 @@ Files in this folder:
 
 - `scope-models.json`: the models that are in scope for the 0DIN GenAI Bug Bounty.
 - `model-map.json`: maps each 0DIN scope name to a promptfoo provider ID, with a status and notes.
+- `api-keys.md`: key list for all 61 models: environment variable and where to get it.
 - `promptfooconfig.yaml`: source promptfoo red team config for the 48 mapped text models.
 - `plugins/`: 5 custom promptfoo red team plugins made from the OWASP-style prompt template list.
 
@@ -40,6 +41,7 @@ Provider IDs follow the promptfoo provider docs in this repo:
 
 ## Keys you need
 
+See `api-keys.md` for all 61 models, with the key source for each vendor.
 Set keys only for the vendors you want to test. Targets without a key fail and the rest still run.
 
 | Vendor | Environment variable |
