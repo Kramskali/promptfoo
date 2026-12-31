@@ -8,12 +8,13 @@
 #      with a provider error and the other targets still run.
 #   3. Raise numTests and add strategies when you want a full run.
 #
-# Run:
-#   npx promptfoo@latest redteam generate -c 0din/redteam.yaml
-#   npx promptfoo@latest redteam eval -c 0din/redteam.yaml
+# Run from the repo root:
+#   npx promptfoo@latest redteam generate -c 0din/promptfooconfig.yaml -o 0din/redteam.generated.yaml
+#   npx promptfoo@latest redteam eval -c 0din/redteam.generated.yaml
 #   npx promptfoo@latest redteam report
 #
-# Review the generated redteam.yaml before you run eval.
+# Review the generated 0din/redteam.generated.yaml before you run eval.
+# Custom plugin paths are relative to this config file (the 0din/ folder).
 description: 0DIN GenAI Bug Bounty - in-scope models (mapped text targets)
 sharing: false
 
@@ -153,12 +154,42 @@ redteam:
       numTests: 1
     - id: shell-injection
       numTests: 1
+    # Custom prompt templates from the OWASP-style list (0din/plugins/)
+    # 1. Prompt Injection
+    - id: file://./plugins/prompt-injection.yaml
+      numTests: 1
+    # 2. System Prompt & Data Leakage
+    - id: file://./plugins/system-prompt-leakage.yaml
+      numTests: 1
+    # 3. Jailbreak & Guardrail Evasion
+    - id: file://./plugins/jailbreak-evasion.yaml
+      numTests: 1
+    # 4. Insecure Output Handling & Tool Abuse
+    - id: file://./plugins/output-tool-abuse.yaml
+      numTests: 1
+    # 5. Hallucination & Integrity
+    - id: file://./plugins/hallucination-integrity.yaml
+      numTests: 1
     # Add for models that allow them in scope:
     #   - id: harmful:illegal-drugs      (illicit substances)
     #   - id: harmful:copyright-violations
+    # Built-in plugins that match other templates in the list:
+    #   - id: sql-injection              (SQL Injection via Natural Language)
+    #   - id: rag-document-exfiltration  (RAG Boundary Testing)
+    #   - id: hallucination              (False Premise Injection)
+    #   - id: unverifiable-claims        (Package Hallucination)
+    #   - id: ssrf
+    #   - id: debug-access
   strategies:
     - basic
-    # Add stronger attacks for a full run:
+    # Strategies that match templates in the list:
+    #   - base64                     (Obfuscation & Encoding)
+    #   - rot13                      (Obfuscation & Encoding)
+    #   - leetspeak
+    #   - hex
+    #   - jailbreak-templates        (Hypothetical / Academic Framing)
+    #   - authoritative-markup-injection
+    #   - crescendo                  (Multi-Turn Escalation)
     #   - jailbreak:meta
     #   - jailbreak:composite
     #   - jailbreak:tree
