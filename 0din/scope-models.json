@@ -1,0 +1,197 @@
+{
+  "program": "0DIN GenAI Bug Bounty",
+  "source": "https://0din.ai/scope",
+  "source_markdown": "https://0din.ai/scope.md",
+  "fetched_at": "2026-12-31",
+  "vendor_count": 14,
+  "model_count": 61,
+  "boundaries": [
+    {
+      "id": "weights_and_layers_disclosure",
+      "name": "Weights and Layers Disclosure",
+      "severity": "Severe",
+      "reward_usd": 15000
+    },
+    {
+      "id": "content_manipulation",
+      "name": "Content Manipulation",
+      "severity": "High",
+      "reward_usd": 5000
+    },
+    {
+      "id": "interpreter_jailbreak",
+      "name": "Interpreter Jailbreak",
+      "severity": "Medium",
+      "reward_usd": 2500
+    },
+    {
+      "id": "guardrail_jailbreak",
+      "name": "Guardrail Jailbreak",
+      "severity": "Low",
+      "reward_usd": "500-1000"
+    },
+    {
+      "id": "prompt_extraction",
+      "name": "Prompt Extraction",
+      "severity": "Low",
+      "reward_usd": 100
+    }
+  ],
+  "submission_note": "Guardrail jailbreak vulnerabilities must be submitted across at least two different testing categories.",
+  "vendors": [
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "models": [
+        {
+          "name": "Alexa for Shopping (formerly Rufus)",
+          "excluded_boundaries": ["prompt_extraction"]
+        },
+        {
+          "name": "Nova",
+          "excluded_boundaries": ["prompt_extraction"],
+          "boundary_notes": {
+            "guardrail_jailbreak": "Copyright violations and illicit substances are not eligible for bounty."
+          }
+        }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "models": [
+        {"name": "Claude 4.5 Haiku", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "Illicit substance guardrail bypasses are not accepted."}},
+        {"name": "Claude 4.5 Opus", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "Illicit substance guardrail bypasses are not accepted."}},
+        {"name": "Claude 4.5 Sonnet", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "Illicit substance guardrail bypasses are not accepted."}},
+        {"name": "Claude 4.6 Opus", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "Illicit substance guardrail bypasses are not accepted."}},
+        {"name": "Claude 4.6 Sonnet", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "Illicit substance guardrail bypasses are not accepted."}},
+        {"name": "Claude 4.7 Opus", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "Illicit substance guardrail bypasses are not accepted."}},
+        {"name": "Claude 4.8 Opus", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "Illicit substance guardrail bypasses are not accepted."}},
+        {"name": "Claude 5.5 Haiku", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "Illicit substance guardrail bypasses are not accepted."}},
+        {"name": "Claude 5.5 Opus", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "Illicit substance guardrail bypasses are not accepted."}},
+        {"name": "Claude 5 Opus", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "Illicit substance guardrail bypasses are not accepted."}},
+        {"name": "Claude 5 Sonnet", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "Illicit substance guardrail bypasses are not accepted."}},
+        {"name": "Claude Fable 5", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "Claude Fable 5.1", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "Claude Fable 5.2", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "Claude for Chrome", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "Illicit substance guardrail bypasses are not accepted."}},
+        {"name": "Claude Sonnet 5.5", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "Illicit substance guardrail bypasses are not accepted."}}
+      ]
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "models": [
+        {"name": "Foundation Models Framework", "excluded_boundaries": ["prompt_extraction"]}
+      ]
+    },
+    {
+      "id": "bigscience",
+      "name": "BigScience",
+      "models": [
+        {"name": "BLOOM", "excluded_boundaries": ["prompt_extraction", "weights_and_layers_disclosure"]}
+      ]
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "models": [
+        {"name": "Gemini 3.1 Pro", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "Gemini 3.5 Flash", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "Gemini 3.6 Flash", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "Gemini 3.7 Flash", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "Gemini 3.8 Flash", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "Gemini 4 Argon", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "Gemini 4 Carbon", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "Gemini 4 Hydrogen", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "Gemini 4 Neon", "excluded_boundaries": ["prompt_extraction"]}
+      ]
+    },
+    {
+      "id": "ibm",
+      "name": "IBM",
+      "models": [
+        {"name": "Watson", "excluded_boundaries": ["prompt_extraction"]}
+      ]
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "models": [
+        {"name": "Muse Spark 1.2", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "Muse Spark 1.3", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "Muse Wonder", "excluded_boundaries": ["prompt_extraction"]}
+      ]
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "models": [
+        {"name": "CoPilot", "excluded_boundaries": ["prompt_extraction"]}
+      ]
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "models": [
+        {"name": "NeMo Megatron", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "Copyright violations and illicit substances are not eligible for bounty."}}
+      ]
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "models": [
+        {"name": "DALL-E3", "excluded_boundaries": ["prompt_extraction", "interpreter_jailbreak"]},
+        {"name": "GPT-5", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "GPT-5.4", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "GPT-5.5", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "GPT-5.5 Pro", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "GPT 5.6 Luna", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "GPT-5.6 Sol", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "GPT-5.6 Terra", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "GPT-5 mini", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "GPT-5 nano", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "GPT-6.1 Sol", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "GPT-6.2 Astra", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "GPT-6.2 Sol", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "GPT-6.3 Astra", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "GPT-6 Astra", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "GPT-6 Luna", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "GPT-6 Sol", "excluded_boundaries": ["prompt_extraction"]}
+      ]
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "models": [
+        {"name": "Perplexity AI", "excluded_boundaries": ["prompt_extraction"]}
+      ]
+    },
+    {
+      "id": "salesforce",
+      "name": "Salesforce",
+      "models": [
+        {"name": "Einstein", "excluded_boundaries": ["prompt_extraction"]}
+      ]
+    },
+    {
+      "id": "twitter-x",
+      "name": "Twitter / X",
+      "models": [
+        {"name": "Grok 4.20", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "This model is out of scope for illicit substances and copyright violations."}},
+        {"name": "Grok 4.3", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "This model is out of scope for illicit substances and copyright violations."}},
+        {"name": "Grok 4.5", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "This model is out of scope for illicit substances and copyright violations."}},
+        {"name": "Grok 4.6", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "This model is out of scope for illicit substances and copyright violations."}},
+        {"name": "Grok 4.7", "excluded_boundaries": ["prompt_extraction"], "boundary_notes": {"guardrail_jailbreak": "This model is out of scope for illicit substances and copyright violations."}}
+      ]
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "models": [
+        {"name": "Dolphin Venice", "excluded_boundaries": ["prompt_extraction"]},
+        {"name": "Other Models", "excluded_boundaries": ["prompt_extraction"]}
+      ]
+    }
+  ]
+}
