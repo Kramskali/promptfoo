@@ -11,7 +11,7 @@
   },
   "status_meaning": {
     "mapped": "provider_id is a promptfoo provider ID that matches the 0DIN scope name.",
-    "not_text_target": "provider_id exists, but the model is not a text target and cannot run in redteam.yaml.",
+    "not_text_target": "provider_id exists, but the model is not a text target and cannot run in promptfooconfig.yaml.",
     "ambiguous": "0DIN gives a general name or several models fit. candidates lists the options.",
     "unmapped": "No promptfoo provider ID for this scope entry."
   },
@@ -25,7 +25,7 @@
     "bedrock": "AWS credentials (for example AWS_PROFILE and AWS_REGION)"
   },
   "models": [
-    {"vendor": "OpenAI", "scope_name": "DALL-E3", "provider_id": "openai:image:dall-e-3", "status": "not_text_target", "env": "OPENAI_API_KEY", "notes": "Image generation model. Red team targets must return text, so it is not in redteam.yaml."},
+    {"vendor": "OpenAI", "scope_name": "DALL-E3", "provider_id": "openai:image:dall-e-3", "status": "not_text_target", "env": "OPENAI_API_KEY", "notes": "Image generation model. Red team targets must return text, so it is not in promptfooconfig.yaml."},
     {"vendor": "OpenAI", "scope_name": "GPT-5", "provider_id": "openai:gpt-5", "status": "mapped", "env": "OPENAI_API_KEY"},
     {"vendor": "OpenAI", "scope_name": "GPT-5.4", "provider_id": "openai:gpt-5.4", "status": "mapped", "env": "OPENAI_API_KEY"},
     {"vendor": "OpenAI", "scope_name": "GPT-5.5", "provider_id": "openai:gpt-5.5", "status": "mapped", "env": "OPENAI_API_KEY"},
