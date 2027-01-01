@@ -16,6 +16,8 @@ jobs:
       PROMPTFOO_DISABLE_REMOTE_GENERATION: 'true'
       PROMPTFOO_DISABLE_TELEMETRY: 'true'
       PROMPTFOO_DISABLE_UPDATE: 'true'
+      # Exit code 100 means at least one test failed (a finding). Keep the job green.
+      PROMPTFOO_FAILED_TEST_EXIT_CODE: '0'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
