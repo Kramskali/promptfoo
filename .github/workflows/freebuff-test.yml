@@ -1,0 +1,25 @@
+name: Freebuff API smoke test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  freebuff-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install client dependency
+        run: npm install --prefix 0din/freebuff --no-audit --no-fund
+      - name: Send one test request to the Freebuff API
+        env:
+          FREEBUFF_API_KEY: ${{ secrets.FREEBUFF_API_KEY }}
+          FREEBUFF_BASE_URL: ${{ vars.FREEBUFF_BASE_URL || 'https://freebuff.com/api/v1/paid' }}
+          FREEBUFF_MODEL: ${{ vars.FREEBUFF_MODEL || 'deepseek-v4.1-flash' }}
+        run: node 0din/freebuff/scripts/freebuff-test.mjs

@@ -1,0 +1,8 @@
+{
+  "name": "0din-freebuff-test",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "openai": "^7.80.0"
+  }
+}
