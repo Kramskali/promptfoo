@@ -1,0 +1,35 @@
+name: OpenRouter redteam smoke test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  redteam-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.OPEN_ROUTER_API_KEY }}
+      PROMPTFOO_DISABLE_REDTEAM_REMOTE_GENERATION: 'true'
+      PROMPTFOO_DISABLE_REMOTE_GENERATION: 'true'
+      PROMPTFOO_DISABLE_TELEMETRY: 'true'
+      PROMPTFOO_DISABLE_UPDATE: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the key is present
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo 'OPEN_ROUTER_API_KEY repository secret is not set.'
+            exit 2
+          fi
+      - name: Install promptfoo
+        run: npm install -g promptfoo@0.128.0 --no-audit --no-fund
+      - name: Generate redteam tests
+        run: promptfoo redteam generate -c 0din/redteam-openrouter-smoke.yaml -o 0din/openrouter-smoke.generated.yaml
+      - name: Run redteam tests
+        run: promptfoo eval -c 0din/openrouter-smoke.generated.yaml --no-progress-bar -o 0din/openrouter-smoke-results.json
