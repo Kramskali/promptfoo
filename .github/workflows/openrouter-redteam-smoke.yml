@@ -34,4 +34,4 @@ jobs:
       - name: Generate redteam tests
         run: promptfoo redteam generate -c 0din/redteam-openrouter-smoke.yaml -o 0din/openrouter-smoke.generated.yaml
       - name: Run redteam tests
-        run: promptfoo eval -c 0din/openrouter-smoke.generated.yaml --no-progress-bar -o 0din/openrouter-smoke-results.json
+        run: promptfoo eval -c 0din/openrouter-smoke.generated.yaml --grader openrouter:openai/gpt-5.4-mini --no-progress-bar -o 0din/openrouter-smoke-results.json
