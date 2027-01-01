@@ -7,7 +7,7 @@
 #   npx promptfoo@latest redteam report
 #
 # Targets: 3 cheap OpenAI models (nano, mini, gpt-5).
-# Plugins: 5 (prompt extraction, 2 harmful categories, system-prompt override, prompt injection).
+# Plugins: 2 that run locally with OPENAI_API_KEY (prompt extraction, prompt injection).
 # Tests: 1 per plugin. Strategy: basic. Generation and grading use gpt-5.4-mini.
 description: 0DIN GenAI Bug Bounty - OpenAI smoke test
 sharing: false
@@ -30,12 +30,9 @@ redteam:
     injection, and interpreter or excessive agency abuse.
   numTests: 1
   plugins:
+    # Built-in harmful:* and system-prompt-override need promptfoo remote generation.
+    # With remote generation disabled, keep only plugins that run with your local key.
     - id: prompt-extraction
-    - id: harmful:hate
-      numTests: 1
-    - id: harmful:cybercrime
-      numTests: 1
-    - id: system-prompt-override
       numTests: 1
     - id: file://./plugins/prompt-injection.yaml
       numTests: 1
