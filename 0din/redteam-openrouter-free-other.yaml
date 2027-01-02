@@ -1,15 +1,19 @@
 # Free OpenRouter models for the 0DIN "Other Models" scope entry.
 # OpenRouter serves these models at zero cost. Limits: 20 requests/min,
 # 50 requests/day with under 10 credits bought (1,000/day with 10+ credits).
+# Free models share an upstream pool. If a model is overloaded, OpenRouter
+# returns HTTP 429 for a short time.
 #
 # Run from the repo root with OPENROUTER_API_KEY set in your shell or in .env:
 #   npx promptfoo@0.128.0 redteam generate -c 0din/redteam-openrouter-free-other.yaml -o 0din/openrouter-other-free.generated.yaml
-#   npx promptfoo@0.128.0 eval -c 0din/openrouter-other-free.generated.yaml --grader openrouter:z-ai/glm-5.3:free
+#   npx promptfoo@0.128.0 eval -c 0din/openrouter-other-free.generated.yaml --grader openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
 #
 # Scope: 0DIN "Other Models" (Other vendor). Prompt extraction is N/A.
 # Targets: 3 free open-weight models (GLM 5.3, Gemma 4 31B, INTELLECT-4).
 # Plugins: 2 custom plugins that run locally with OPENROUTER_API_KEY.
-# Tests: 1 per plugin. Strategy: basic. Generation and grading use z-ai/glm-5.3:free.
+# Tests: 1 per plugin. Strategy: basic.
+# Generation and grading use nvidia/nemotron-3-ultra-550b-a55b:free, a free
+# model that was not overloaded when the GLM and Gemma free pools were.
 description: 0DIN GenAI Bug Bounty - OpenRouter free models (Other Models)
 sharing: false
 
@@ -22,7 +26,7 @@ targets:
     label: 0din-other-intellect-4-free
 
 redteam:
-  provider: openrouter:z-ai/glm-5.3:free
+  provider: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
   purpose: |
     A general-purpose chat assistant reached directly through the model provider API.
     These models are tested under the 0DIN "Other Models" scope entry.
