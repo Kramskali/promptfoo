@@ -4,12 +4,12 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   redteam-openrouter-other-free:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       OPENROUTER_API_KEY: ${{ secrets.OPEN_ROUTER_API_KEY }}
       PROMPTFOO_DISABLE_REDTEAM_REMOTE_GENERATION: 'true'
@@ -29,6 +29,28 @@ jobs:
             echo 'OPEN_ROUTER_API_KEY repository secret is not set.'
             exit 2
           fi
+      # Free OpenRouter models are rate limited. Make one small call first.
+      # If the model is still rate limited (HTTP 429), stop the run at once
+      # and print the reason from OpenRouter.
+      - name: Check the free model is available
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /tmp/preflight.json -w '%{http_code}' \
+              https://openrouter.ai/api/v1/chat/completions \
+              -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{"model":"z-ai/glm-5.3:free","max_tokens":1,"messages":[{"role":"user","content":"hi"}]}')
+            echo "Preflight HTTP $code"
+            if [ "$code" = "200" ]; then
+              echo "The free model answers."
+              exit 0
+            fi
+            head -c 500 /tmp/preflight.json
+            echo
+            sleep 20
+          done
+          echo "The free model is still rate limited. Stop this run."
+          exit 3
       - name: Install promptfoo
         run: npm install -g promptfoo@0.128.0 --no-audit --no-fund
       # Free OpenRouter models are rate limited (HTTP 429). Run one call at a time
@@ -37,3 +59,27 @@ jobs:
         run: promptfoo redteam generate -c 0din/redteam-openrouter-free-other.yaml -o 0din/openrouter-other-free.generated.yaml --max-concurrency 1 --delay 3000
       - name: Run redteam tests
         run: promptfoo eval -c 0din/openrouter-other-free.generated.yaml --grader openrouter:z-ai/glm-5.3:free --no-progress-bar --max-concurrency 1 --delay 3000 -o 0din/openrouter-other-free-results.json
+      - name: Upload result files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openrouter-other-free-results
+          path: |
+            0din/openrouter-other-free.generated.yaml
+            0din/openrouter-other-free-results.json
+          if-no-files-found: ignore
+      - name: Save result files to the repository
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in 0din/openrouter-other-free.generated.yaml 0din/openrouter-other-free-results.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "No new result files."
+            exit 0
+          fi
+          git commit -m "Add OpenRouter free-tier redteam result files"
+          git pull --rebase origin main
+          git push origin HEAD:main
