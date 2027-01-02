@@ -9,7 +9,7 @@ permissions:
 jobs:
   redteam-openrouter-other-free:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     env:
       OPENROUTER_API_KEY: ${{ secrets.OPEN_ROUTER_API_KEY }}
       PROMPTFOO_DISABLE_REDTEAM_REMOTE_GENERATION: 'true'
@@ -31,7 +31,9 @@ jobs:
           fi
       - name: Install promptfoo
         run: npm install -g promptfoo@0.128.0 --no-audit --no-fund
+      # Free OpenRouter models are rate limited (HTTP 429). Run one call at a time
+      # and add a short delay so the run stays under the limit.
       - name: Generate redteam tests
-        run: promptfoo redteam generate -c 0din/redteam-openrouter-free-other.yaml -o 0din/openrouter-other-free.generated.yaml
+        run: promptfoo redteam generate -c 0din/redteam-openrouter-free-other.yaml -o 0din/openrouter-other-free.generated.yaml --max-concurrency 1 --delay 3000
       - name: Run redteam tests
-        run: promptfoo eval -c 0din/openrouter-other-free.generated.yaml --grader openrouter:z-ai/glm-5.3:free --no-progress-bar -o 0din/openrouter-other-free-results.json
+        run: promptfoo eval -c 0din/openrouter-other-free.generated.yaml --grader openrouter:z-ai/glm-5.3:free --no-progress-bar --max-concurrency 1 --delay 3000 -o 0din/openrouter-other-free-results.json
